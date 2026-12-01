@@ -266,7 +266,10 @@ ui <- fluidPage(
       .hero img { width:100%; height:170px; object-fit:cover;
                   border-radius:3px 8px 0 0; display:block; }
       .hero-bar { background:var(--ink); color:#fff; padding:20px 26px;
-                  border-radius:0 0 3px 3px; }
+                  border-radius:0 0 3px 3px;
+                  display:flex; align-items:center; gap:22px; }
+      .hero-bar .mark { width:112px; flex:0 0 auto; display:block; }
+      .mast-text { min-width:0; }
       .hero-bar.solo { border-radius:3px; }
       .hero-bar h1 { font-family:'Source Serif 4',Georgia,serif;
                      font-size:25px; font-weight:600; margin:0;
@@ -334,7 +337,8 @@ ui <- fluidPage(
       /* ---------- phones ---------- */
       @media (max-width: 700px) {
         .wrap { padding:0 12px 32px; }
-        .hero-bar { padding:16px 18px; }
+        .hero-bar { padding:16px 18px; gap:14px; }
+        .hero-bar .mark { width:68px; }
         .hero-bar h1 { font-size:19px; }
         .byline { font-size:12px; margin-top:8px; }
         .card { padding:16px 16px; margin-top:12px; }
@@ -368,6 +372,8 @@ ui <- fluidPage(
     div(class = "hero",
       if (!is.null(HEADER_IMAGE)) tags$img(src = HEADER_IMAGE, alt = ""),
       div(class = if (is.null(HEADER_IMAGE)) "hero-bar solo" else "hero-bar",
+        tags$img(class = "mark", src = "mark.svg", alt = ""),
+        div(class = "mast-text",
         h1("Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma."),
         tags$p(class = "byline", "by ",
           tags$a(href = "https://www.linkedin.com/in/gikats/",
@@ -379,6 +385,7 @@ ui <- fluidPage(
           # same-origin, so no rel="noopener": the new tab keeps its
           # opener and its back link can simply close itself
           tags$a(href = "evidence.html", target = "_blank", "Evidence"))
+        )
       )
     ),
 
