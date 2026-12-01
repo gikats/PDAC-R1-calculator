@@ -54,11 +54,13 @@ jobs:
                  _site/page.css _site/mark.svg _site/legal.html \
                  _site/evidence.html
 
+      # shinylive writes its own <title> and its own favicon link into
+      # index.html. A link added after theirs loses, because the browser
+      # keeps the first icon it is given. So: strip every icon, manifest
+      # and theme-color tag first, then put ours directly after <head>.
       - name: Set the tab title and link the icons
-        run: |
-          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 - Katsaros</title>\n<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="alternate icon" href="favicon.ico">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#16232E">|' _site/index.html
-          grep -o '<title>[^<]*</title>' _site/index.html
-          grep -c 'rel="icon"' _site/index.html
+        run: python3 fix_head.py
+        shell: bash
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
