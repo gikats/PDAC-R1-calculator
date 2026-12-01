@@ -1,0 +1,62 @@
+# ============================================================
+#  PATIENT DATA — MUST NEVER BE COMMITTED
+# ============================================================
+*.sav
+*.spv
+*.sps
+*.zsav
+*.por
+*.dta
+*.rds
+*.RData
+*.rda
+
+# every CSV / Excel file except the blank entry template
+*.csv
+*.xlsx
+*.xls
+!data-template/data_entry_template.xlsx
+
+# data folders
+data/
+raw-data/
+
+# pathology reports, IHC images, scans
+*.pdf
+*.svs
+*.ndpi
+*.tif
+*.tiff
+!docs/*.pdf
+
+# ============================================================
+#  Build output
+# ============================================================
+_site/
+docs/
+
+# ============================================================
+#  R / RStudio
+# ============================================================
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+*.Rproj
+.Renviron
+
+# ============================================================
+#  Credentials
+# ============================================================
+rsconnect/
+.secrets
+*token*
+*secret*
+
+# ============================================================
+#  Operating system
+# ============================================================
+.DS_Store
+Thumbs.db
+~$*
