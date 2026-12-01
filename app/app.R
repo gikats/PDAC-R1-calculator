@@ -206,9 +206,10 @@ draw_anatomy <- function(loc, size, smv, sma, ca, cha) {
 # =============================================================
 
 ui <- fluidPage(
-  title = "Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma",
+  title = "PDAC R1 Katsaros",
 
   tags$head(
+    tags$title("PDAC R1 Katsaros"),
     tags$link(rel = "stylesheet",
       href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap"),
     tags$style(HTML("
@@ -469,9 +470,7 @@ server <- function(input, output) {
                else paste0("C-index ", AUC_TXT, " \u00b7 ", N_TXT)),
       tags$div(tags$strong("Cut-off: "), sprintf("%.2f (Youden index)", CUTOFF)),
       tags$div(tags$strong("Resectability criteria: "),
-               "NCCN Guidelines, Pancreatic Adenocarcinoma"),
-      tags$div(tags$strong("Source code: "),
-               tags$a(href = REPO_URL, target = "_blank", REPO_URL))
+               "NCCN Guidelines, Pancreatic Adenocarcinoma")
     )
   })
 }
