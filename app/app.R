@@ -340,9 +340,6 @@ ui <- fluidPage(
         .card { padding:16px 16px; margin-top:12px; }
         .eyebrow { margin-bottom:14px; }
 
-        /* the result card rides along at the top of the screen */
-        .result-card { position:sticky; top:0; z-index:20;
-                       box-shadow:0 2px 10px rgba(22,35,46,0.08); }
         .pct { font-size:44px; }
 
         /* easier to hit with a thumb */
@@ -427,7 +424,7 @@ ui <- fluidPage(
 
       # ---------------- results ----------------
       column(6,
-        div(class = "card result-card",
+        div(class = "card",
           p(class = "eyebrow", "Probability of R1"),
           uiOutput("readout")
         ),
