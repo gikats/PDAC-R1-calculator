@@ -1,0 +1,69 @@
+# =============================================================
+#  Model fitting and internal validation
+#  Run this BEFORE entering coefficients into app/app.R
+#
+#  Place your exported data as pdac_data.csv in the project root.
+#  That file is git-ignored and must never be committed.
+# =============================================================
+
+# install.packages(c("pROC", "boot", "rms"))
+
+library(pROC)
+library(boot)
+library(rms)
+
+# --- 1. Load ------------------------------------------------
+df <- read.csv("pdac_data.csv", sep = ",", dec = ".")
+str(df)
+
+# Resectability must be a factor with "R" as the reference level,
+# so that the two dummy coefficients match B_BR and B_LA in app.R
+df$NCCN <- factor(df$NCCN, levels = c("R", "BR", "LA"))
+
+# --- 2. Final preoperative model ----------------------------
+f <- Rstatus ~ TumorSize + CA199 + NCCN + NeoadjCT
+
+model <- glm(f, data = df, family = binomial)
+summary(model)
+
+# These are the numbers that go into BLOCK 1 of app/app.R
+round(coef(model), 4)
+
+# --- 3. Apparent discrimination -----------------------------
+pred    <- predict(model, type = "response")
+roc_obj <- roc(df$Rstatus, pred, quiet = TRUE)
+auc(roc_obj)
+ci.auc(roc_obj)
+
+# --- 4. Bootstrapped C-index --------------------------------
+c_index_fn <- function(data, indices) {
+  d   <- data[indices, ]
+  fit <- glm(f, data = d, family = binomial)
+  p   <- predict(fit, type = "response")
+  as.numeric(auc(roc(d$Rstatus, p, quiet = TRUE)))
+}
+
+set.seed(42)
+boot_res <- boot(df, c_index_fn, R = 2000)
+boot_res
+boot.ci(boot_res, type = "perc")
+
+# --- 5. Youden cut-off --------------------------------------
+coords(roc_obj, "best", best.method = "youden",
+       ret = c("threshold", "sensitivity", "specificity"))
+
+# --- 6. Calibration and optimism correction -----------------
+dd <- datadist(df); options(datadist = "dd")
+lrm_fit <- lrm(f, data = df, x = TRUE, y = TRUE)
+
+cal <- calibrate(lrm_fit, method = "boot", B = 2000)
+plot(cal, xlab = "Predicted probability of R1",
+     ylab = "Observed frequency of R1")
+
+# Optimism-corrected discrimination: C = Dxy / 2 + 0.5
+validate(lrm_fit, method = "boot", B = 2000)
+
+# --- 7. Sanity check against the app ------------------------
+# Pick a few patients and confirm that the app returns the same
+# probability for the same inputs before publishing.
+head(data.frame(df[, all.vars(f)], predicted = round(pred, 3)), 10)
