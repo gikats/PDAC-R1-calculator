@@ -107,7 +107,7 @@ Reported in accordance with STROBE (observational studies) and TRIPOD
 
 ### Copyright
 
-© 2026 Ioannis Katsaros, MD, MSc, PhD. All rights reserved. The text, the
+© 2026 Ioannis Katsaros MD, MSc, PhD. All rights reserved. The text, the
 schematic illustration, the prediction model and the design of this application
 are the intellectual property of the author (Greek Law 2121/1993; Directive
 2001/29/EC). You may use the calculator for personal education and for
@@ -228,7 +228,7 @@ of the courts of Athens, Greece.
 
 ### Contact
 
-For permissions, corrections or questions, use this repository's issue tracker.
+For permissions, corrections or questions: gikats.md@gmail.com
 
 ### Changes
 
