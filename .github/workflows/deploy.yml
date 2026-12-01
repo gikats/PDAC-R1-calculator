@@ -37,10 +37,22 @@ jobs:
         run: shinylive::export("app", "_site")
         shell: Rscript {0}
 
-      - name: Set the browser tab title
+      # shinylive packs app/www into a virtual filesystem inside the
+      # browser, so those files are not real files on the web server.
+      # The icons and the legal page have to exist for real: the browser
+      # asks for the favicon before the service worker is even running.
+      - name: Publish the icons and the legal page as real files
         run: |
-          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 - Katsaros</title>|' _site/index.html
+          cp app/www/favicon.svg app/www/favicon.ico \
+             app/www/apple-touch-icon.png app/www/legal.html _site/
+          ls -la _site/favicon.svg _site/favicon.ico \
+                 _site/apple-touch-icon.png _site/legal.html
+
+      - name: Set the tab title and link the icons
+        run: |
+          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 - Katsaros</title>\n<link rel="icon" type="image/svg+xml" href="favicon.svg">\n<link rel="alternate icon" href="favicon.ico">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">|' _site/index.html
           grep -o '<title>[^<]*</title>' _site/index.html
+          grep -c 'rel="icon"' _site/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
