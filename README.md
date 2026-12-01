@@ -221,11 +221,6 @@ it at any time. The author accepts no liability for any loss or harm arising
 from its use, from reliance on its output, or from any error in the underlying
 model or code.
 
-### Governing law
-
-These terms are governed by Greek law. Any dispute falls under the jurisdiction
-of the courts of Athens, Greece.
-
 ### Contact
 
 For permissions, corrections or questions: gikats.md@gmail.com
