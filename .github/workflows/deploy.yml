@@ -39,7 +39,7 @@ jobs:
 
       - name: Set the browser tab title
         run: |
-          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 Katsaros</title>|' _site/index.html
+          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 - Katsaros</title>|' _site/index.html
           grep -o '<title>[^<]*</title>' _site/index.html
 
       - name: Upload artifact
