@@ -7,8 +7,8 @@
 #  the derived category, not the raw contact angles.
 #
 #  app/
-#   ├── app.R
-#   └── www/        (optional header image)
+#   |-- app.R
+#   \-- www/        (optional header image)
 # =============================================================
 
 library(shiny)
@@ -16,7 +16,7 @@ library(shiny)
 DEMO_MODE <- TRUE        # FALSE once the real coefficients are in
 
 # =============================================================
-#  BLOCK 1 — MODEL COEFFICIENTS
+#  BLOCK 1 - MODEL COEFFICIENTS
 #  Replace with the B values from the "Variables in the Equation"
 #  table of the final multivariable model. Values below are
 #  PLACEHOLDERS and produce meaningless output.
@@ -35,7 +35,6 @@ N_TXT   <- "n = 100"
 
 HEADER_IMAGE  <- NULL    # e.g. "header.jpg", placed in app/www/
 REPO_URL      <- "https://github.com/gikats/PDAC-R1-calculator"
-LEGAL_UPDATED <- "1 December 2026"
 
 # =============================================================
 #  NCCN resectability logic
@@ -281,36 +280,21 @@ ui <- fluidPage(
       .disclaimer { margin-top:16px; font-size:11.5px; color:var(--muted);
                     line-height:1.6; text-align:center; }
 
-      .legal { margin-top:22px; border-top:1px solid var(--line);
-               padding-top:18px; }
-      .legal > summary {
-        cursor:pointer; list-style:none; display:inline-flex;
-        align-items:center; gap:7px;
-        font-size:11px; font-weight:600; letter-spacing:.09em;
-        text-transform:uppercase; color:var(--muted);
-      }
-      .legal > summary::-webkit-details-marker { display:none; }
-      .legal > summary::after {
-        content:'+'; font-size:13px; font-weight:500; line-height:1;
-      }
-      .legal[open] > summary::after { content:'\\2212'; }
-      .legal > summary:hover { color:var(--ink); }
-      .legal-body { max-width:760px; margin-top:16px; }
-      .legal-body h4 { font-size:12px; font-weight:600; letter-spacing:.04em;
-                       color:var(--ink); margin:20px 0 6px; }
-      .legal-body h4:first-child { margin-top:0; }
-      .legal-body p { font-size:12.5px; line-height:1.72; color:var(--muted);
-                      margin:0 0 9px; }
-      .legal-body strong { color:var(--ink); font-weight:600; }
-      .legal-body a { color:var(--accent); }
-      .legal-date { font-size:11px; color:var(--muted); margin-top:18px; }
+      .sitefoot { margin-top:26px; padding-top:18px;
+                  border-top:1px solid var(--line); text-align:center; }
+      .copyline { font-size:12px; color:var(--ink); font-weight:500; }
+      .sitefoot a { font-size:11.5px; color:var(--accent);
+                    text-decoration:none; }
+      .sitefoot a:hover { text-decoration:underline; }
+      .sitefoot > div:last-child { margin-top:7px; }
+      .sep { font-size:11.5px; color:var(--muted); margin:0 8px; }
     "))
   ),
 
   div(class = "wrap",
 
     if (DEMO_MODE) div(class = "demo-banner",
-      tags$strong("Demonstration build — not a validated tool. "),
+      tags$strong("Demonstration build \u2014 not a validated tool. "),
       "The regression coefficients are arbitrary placeholders used to test ",
       "deployment. Any probability shown is meaningless and must not be used ",
       "for clinical or research purposes."
@@ -341,20 +325,20 @@ ui <- fluidPage(
           p(class = "subhead", "Venous involvement"),
           selectInput("smv", "SMV / portal vein",
             choices = c("No contact" = "none",
-                        "≤180°, smooth contour" = "le180",
-                        "≤180° with contour irregularity or thrombus" = "irreg",
-                        ">180°, reconstructible" = "gt180",
+                        "\u2264180\u00b0, smooth contour" = "le180",
+                        "\u2264180\u00b0 with contour irregularity or thrombus" = "irreg",
+                        ">180\u00b0, reconstructible" = "gt180",
                         "Unreconstructible / occluded" = "unrec")),
 
           p(class = "subhead", "Arterial involvement"),
           selectInput("sma", "Superior mesenteric artery",
             choices = c("No contact" = "none",
-                        "≤180°" = "le180",
-                        ">180°" = "gt180")),
+                        "\u2264180\u00b0" = "le180",
+                        ">180\u00b0" = "gt180")),
           selectInput("ca", "Coeliac axis",
             choices = c("No contact" = "none",
-                        "≤180°" = "le180",
-                        ">180°, aorta not involved, GDA intact" = "gt180",
+                        "\u2264180\u00b0" = "le180",
+                        ">180\u00b0, aorta not involved, GDA intact" = "gt180",
                         "With aortic involvement" = "aorta")),
           selectInput("cha", "Common hepatic artery",
             choices = c("No contact" = "none",
@@ -370,7 +354,7 @@ ui <- fluidPage(
           uiOutput("readout")
         ),
         div(class = "card",
-          p(class = "eyebrow", "Tumour–vessel relationship"),
+          p(class = "eyebrow", "Tumour\u2013vessel relationship"),
           uiOutput("anatomy")
         ),
         div(class = "card",
@@ -392,135 +376,16 @@ ui <- fluidPage(
         "Research tool based on a multivariable logistic regression model. ",
         "Not a substitute for clinical judgement."),
 
-    # ---------------- legal ----------------
-    tags$details(class = "legal",
-      tags$summary("Copyright, terms of use and privacy"),
-      div(class = "legal-body",
-
-        h4("Copyright"),
-        tags$p("\u00a9 2026 Ioannis Katsaros, MD, MSc, PhD. All rights reserved. ",
-               "The text, the schematic illustration, the prediction model and ",
-               "the design of this application are the intellectual property of ",
-               "the author (Greek Law 2121/1993; Directive 2001/29/EC). You may ",
-               "use the calculator for personal education and for individual ",
-               "clinical reference. Reproduction, republication, adaptation or ",
-               "commercial use of any part requires the prior written permission ",
-               "of the author. Short excerpts may be quoted with full citation ",
-               "of the source."),
-        tags$p("The selection, arrangement and labelling of the variables, the ",
-               "derivation logic and the application as a whole are also ",
-               "protected as a compilation and database (Greek Law 2121/1993, ",
-               "art. 2 and art. 45A; Directive 96/9/EC). The author reserves the ",
-               "rights to text and data mining, including use for training ",
-               "artificial intelligence models (Directive (EU) 2019/790, ",
-               "art. 4(3))."),
-        tags$p("The source code is released separately under the MIT Licence and ",
-               "may be reused with attribution. That licence covers the code ",
-               "only, not the illustration, the model coefficients or the text ",
-               "of this page."),
-
-        h4("Independent project"),
-        tags$p("This is an independent, non-commercial research tool by the ",
-               "author. It is not an official publication of, and is not ",
-               "endorsed by, any university, hospital, professional society or ",
-               "medical-device company. The views expressed are the author\u2019s ",
-               "own. It carries no advertising and is not sponsored."),
-
-        h4("Terms of use"),
-        tags$p("By using this calculator you confirm that you are a qualified ",
-               "healthcare professional, a researcher or a student in a health ",
-               "discipline, that you are 18 or over, and that you accept the ",
-               "terms set out on this page."),
-        tags$p("You may not present the output as a validated clinical decision ",
-               "support system, embed the calculator in a clinical information ",
-               "system, resell access to it, or modify it in a way that implies ",
-               "the author\u2019s endorsement. Automated bulk querying is not ",
-               "permitted."),
-
-        h4("Illustration"),
-        tags$p("The anatomical schematic is an original work made for this ",
-               "application. It is a simplified diagram, not a radiological or ",
-               "anatomical reference, and it is not a copy or adaptation of a ",
-               "figure from any other publication. Anatomical relationships were ",
-               "checked against the standard literature, which is cited as a ",
-               "source and not reproduced. The illustration is the author’s ",
-               "own original work. It is not covered by the MIT Licence and may ",
-               "not be reused without his written permission."),
-
-        h4("Medical disclaimer"),
-        tags$p(tags$strong("This tool is not a medical device."),
-               " It has not been certified or approved by any regulatory body ",
-               "for clinical use."),
-        tags$p("The output is a statistical estimate, not a diagnosis and not a ",
-               "treatment recommendation. It does not replace clinical ",
-               "judgement, multidisciplinary team discussion, supervised ",
-               "training, guidelines or institutional protocols. Using this ",
-               "calculator does not create a doctor\u2013patient relationship of ",
-               "any kind. Decisions about an individual patient remain the ",
-               "responsibility of the treating clinician, who accepts them. The ",
-               "author accepts no liability for decisions based on the content ",
-               "of this application."),
-
-        h4("Limits of the model"),
-        tags$p("The model was developed on a retrospective single-centre cohort ",
-               "and has not been externally validated. Its predictions may not ",
-               "transfer to other populations, other imaging protocols or other ",
-               "pathology reporting practices."),
-        tags$p("Accuracy depends on how the input values were obtained. ",
-               "Measurements of tumour size and of vascular contact are known to ",
-               "vary between radiologists, and that variation is not reflected ",
-               "in the displayed probability."),
-
-        h4("Use of artificial intelligence"),
-        tags$p("Parts of the code and the schematic illustration were produced ",
-               "with the help of AI tools, working from the cited literature and ",
-               "under the author\u2019s direction. Every element was reviewed by ",
-               "the author, who is responsible for the content."),
-
-        h4("Sources and third-party material"),
-        tags$p("Resectability categories follow the criteria published in the ",
-               "NCCN Clinical Practice Guidelines in Oncology for Pancreatic ",
-               "Adenocarcinoma. These criteria are summarised in the author\u2019s ",
-               "own words and applied in adapted form for research purposes; the ",
-               "original guideline remains the authoritative source and belongs ",
-               "to its publisher. The National Comprehensive Cancer Network has ",
-               "not reviewed, endorsed or approved this tool and is not ",
-               "affiliated with it. NCCN is a trademark of its owner and is used ",
-               "here descriptively."),
-
-        h4("Privacy"),
-        tags$p(tags$strong("No personal data are collected."),
-               " The application needs no account. It runs entirely inside your ",
-               "own browser: values you type are processed locally and are never ",
-               "sent to a server, stored or shared. There is no advertising and ",
-               "there are no tracking cookies."),
-        tags$p("The hosting provider may log technical access data, such as IP ",
-               "address and browser type, for security. Web fonts are loaded ",
-               "from Google Fonts, which may process the same technical ",
-               "information."),
-        tags$p("Because nothing is transmitted, no patient data leave the device ",
-               "on which the calculator is used."),
-
-        h4("Availability"),
-        tags$p("The calculator is provided \"as is\", without warranty of any ",
-               "kind. The author does not guarantee uninterrupted availability ",
-               "and may change, update or withdraw it at any time."),
-
-        h4("Governing law"),
-        tags$p("These terms are governed by Greek law. Any dispute falls under ",
-               "the jurisdiction of the courts of Athens, Greece."),
-
-        h4("Contact"),
-        tags$p("For permissions, corrections or questions, use the ",
-               tags$a(href = REPO_URL, target = "_blank", "project repository"),
-               "."),
-
-        h4("How to cite"),
-        tags$p("Katsaros I. Preoperative prediction of R1 resection in ",
-               "pancreatic ductal adenocarcinoma. Athens; 2026. Available at ",
-               "[URL]"),
-
-        div(class = "legal-date", "Last updated: ", LEGAL_UPDATED)
+    # ---------------- footer ----------------
+    tags$footer(class = "sitefoot",
+      tags$div(class = "copyline",
+        "\u00a9 2026 Ioannis Katsaros, MD, MSc, PhD. All rights reserved."),
+      tags$div(
+        tags$a(href = "legal.html", target = "_blank", rel = "noopener",
+               "Copyright, terms of use and privacy"),
+        tags$span(class = "sep", "\u00b7"),
+        tags$a(href = REPO_URL, target = "_blank", rel = "noopener",
+               "Source code")
       )
     )
   )
@@ -601,7 +466,7 @@ server <- function(input, output) {
                "(3 levels, reference: resectable), neoadjuvant therapy"),
       tags$div(tags$strong("Discrimination: "),
                if (DEMO_MODE) "not applicable (demonstration build)"
-               else paste0("C-index ", AUC_TXT, " · ", N_TXT)),
+               else paste0("C-index ", AUC_TXT, " \u00b7 ", N_TXT)),
       tags$div(tags$strong("Cut-off: "), sprintf("%.2f (Youden index)", CUTOFF)),
       tags$div(tags$strong("Resectability criteria: "),
                "NCCN Guidelines, Pancreatic Adenocarcinoma"),
