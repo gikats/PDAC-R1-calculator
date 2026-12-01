@@ -268,8 +268,14 @@ ui <- fluidPage(
       .hero-bar { background:var(--ink); color:#fff; padding:20px 26px;
                   border-radius:0 0 3px 3px;
                   display:flex; align-items:center; gap:22px; }
-      .hero-bar .mark { width:112px; flex:0 0 auto; display:block; }
-      .mast-text { min-width:0; }
+      /* explicit width AND height: the mark is 584 x 280, so 112 x 54
+         keeps the ratio. Without a stated height some Bootstrap rules
+         stretch the image inside the flex row. */
+      .hero-bar .mark { width:112px; height:54px; flex:0 0 112px;
+                        max-width:112px; min-width:112px;
+                        object-fit:contain; object-position:left center;
+                        align-self:center; display:block; }
+      .mast-text { min-width:0; flex:1 1 auto; }
       .hero-bar.solo { border-radius:3px; }
       .hero-bar h1 { font-family:'Source Serif 4',Georgia,serif;
                      font-size:25px; font-weight:600; margin:0;
@@ -338,7 +344,8 @@ ui <- fluidPage(
       @media (max-width: 700px) {
         .wrap { padding:0 12px 32px; }
         .hero-bar { padding:16px 18px; gap:14px; }
-        .hero-bar .mark { width:68px; }
+        .hero-bar .mark { width:68px; height:33px; flex:0 0 68px;
+                          max-width:68px; min-width:68px; }
         .hero-bar h1 { font-size:19px; }
         .byline { font-size:12px; margin-top:8px; }
         .card { padding:16px 16px; margin-top:12px; }
