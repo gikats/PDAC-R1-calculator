@@ -37,6 +37,11 @@ jobs:
         run: shinylive::export("app", "_site")
         shell: Rscript {0}
 
+      - name: Set the browser tab title
+        run: |
+          sed -i 's|<title>[^<]*</title>|<title>PDAC R1 Katsaros</title>|' _site/index.html
+          grep -o '<title>[^<]*</title>' _site/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
