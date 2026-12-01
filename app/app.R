@@ -34,7 +34,6 @@ AUC_TXT <- "0.78 (95% CI 0.70-0.86)"
 N_TXT   <- "n = 100"
 
 HEADER_IMAGE  <- NULL    # e.g. "header.jpg", placed in app/www/
-REPO_URL      <- "https://github.com/gikats/PDAC-R1-calculator"
 
 # =============================================================
 #  NCCN resectability logic
@@ -210,6 +209,14 @@ ui <- fluidPage(
 
   tags$head(
     tags$title("PDAC R1 Katsaros"),
+    # R runs inside the browser, so leaving the page ends the session.
+    # If the browser restores this page from its back-forward cache,
+    # the R session is gone and every server-rendered output is blank.
+    # Reload so the app starts again.
+    tags$script(HTML(
+      "window.addEventListener('pageshow', function (e) {",
+      "  if (e.persisted) { window.location.reload(); }",
+      "});")),
     tags$link(rel = "stylesheet",
       href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap"),
     tags$style(HTML("
@@ -236,6 +243,10 @@ ui <- fluidPage(
       .hero-bar h1 { font-family:'Source Serif 4',Georgia,serif;
                      font-size:25px; font-weight:600; margin:0;
                      line-height:1.25; }
+      .byline { margin:10px 0 0; font-size:13px; color:#AEBECB; }
+      .byline a { color:#DCE6ED; text-decoration:none;
+                  border-bottom:1px solid rgba(220,230,237,0.35); }
+      .byline a:hover { color:#fff; border-bottom-color:#fff; }
 
       .card { background:var(--paper); border:1px solid var(--line);
               border-radius:8px; padding:22px 24px; margin-top:16px; }
@@ -288,7 +299,6 @@ ui <- fluidPage(
                     text-decoration:none; }
       .sitefoot a:hover { text-decoration:underline; }
       .sitefoot > div:last-child { margin-top:7px; }
-      .sep { font-size:11.5px; color:var(--muted); margin:0 8px; }
     "))
   ),
 
@@ -304,7 +314,11 @@ ui <- fluidPage(
     div(class = "hero",
       if (!is.null(HEADER_IMAGE)) tags$img(src = HEADER_IMAGE, alt = ""),
       div(class = if (is.null(HEADER_IMAGE)) "hero-bar solo" else "hero-bar",
-        h1("Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma.")
+        h1("Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma."),
+        tags$p(class = "byline", "by ",
+          tags$a(href = "https://www.linkedin.com/in/gikats/",
+                 target = "_blank", rel = "noopener",
+                 "Ioannis Katsaros MD, MSc, PhD"))
       )
     ),
 
@@ -380,13 +394,10 @@ ui <- fluidPage(
     # ---------------- footer ----------------
     tags$footer(class = "sitefoot",
       tags$div(class = "copyline",
-        "\u00a9 2026 Ioannis Katsaros, MD, MSc, PhD. All rights reserved."),
+        "\u00a9 2026 Ioannis Katsaros MD, MSc, PhD. All rights reserved."),
       tags$div(
         tags$a(href = "legal.html", target = "_blank", rel = "noopener",
-               "Copyright, terms of use and privacy"),
-        tags$span(class = "sep", "\u00b7"),
-        tags$a(href = REPO_URL, target = "_blank", rel = "noopener",
-               "Source code")
+               "Copyright, terms of use and privacy")
       )
     )
   )
