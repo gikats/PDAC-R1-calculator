@@ -30,8 +30,6 @@ B_LA      <-  1.9000     # locally advanced       (ref: resectable)
 B_NEOADJ  <- -0.7400     # neoadjuvant therapy
 
 CUTOFF  <- 0.42
-AUC_TXT <- "0.78 (95% CI 0.70-0.86)"
-N_TXT   <- "n = 100"
 
 HEADER_IMAGE  <- NULL    # e.g. "header.jpg", placed in app/www/
 
@@ -75,7 +73,7 @@ risk <- function(size, ca199, status, neoadj) {
 STATUS_LABEL <- c(R  = "Resectable",
                   BR = "Borderline resectable",
                   LA = "Locally advanced")
-STATUS_COL   <- c(R = "#0F766E", BR = "#C87F5A", LA = "#A32E2A")
+STATUS_COL   <- c(R = "#2F6B4F", BR = "#B07A24", LA = "#A1382F")
 
 # =============================================================
 #  Vessel colour coding
@@ -201,7 +199,7 @@ draw_anatomy <- function(loc, size, smv, sma, ca, cha) {
 
   # ---- tumour ----
   '<circle cx="', tx, '" cy="', ty, '" r="', round(r, 1),
-  '" fill="#16232E" opacity="0.85"/>',
+  '" fill="#20283A" opacity="0.85"/>',
 
   '</svg>')
 }
@@ -219,7 +217,7 @@ ui <- fluidPage(
     tags$link(rel = "alternate icon", href = "favicon.ico"),
     tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
     tags$link(rel = "manifest", href = "manifest.webmanifest"),
-    tags$meta(name = "theme-color", content = "#16232E"),
+    tags$meta(name = "theme-color", content = "#20283A"),
     tags$meta(name = "apple-mobile-web-app-capable", content = "yes"),
     tags$meta(name = "apple-mobile-web-app-status-bar-style",
               content = "black-translucent"),
@@ -236,35 +234,42 @@ ui <- fluidPage(
       href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap"),
     tags$style(HTML("
       :root {
-        --ink:#16232E; --muted:#71828F; --line:#E1E8ED;
-        --paper:#fff; --wash:#F3F6F8;
-        --safe:#0F766E; --alert:#A32E2A; --accent:#2F6F9F;
-        --warn-bg:#FFF4E0; --warn-line:#E3B04B; --warn-ink:#7A5410;
+        --ink:#20283A; --body:#4B5366; --muted:#7D8597;
+        --line:#DFD8CE; --paper:#FFFFFF; --wash:#F2EFEA;
+        --brass:#E8D9B8; --brass-dim:#A8B0C2;
+        --safe:#2F6B4F; --alert:#A1382F; --accent:#B07A24;
+        --warn-bg:#FBF4E6; --warn-line:#D8B45F; --warn-ink:#6B5313;
       }
       body { font-family:'Inter',sans-serif; color:var(--ink);
              background:var(--wash); }
       .wrap { max-width:1120px; margin:0 auto; padding:0 16px 44px; }
 
       .demo-banner { background:var(--warn-bg); border:1px solid var(--warn-line);
-        border-radius:6px; padding:12px 18px; margin-top:22px;
+        border-radius:3px; padding:12px 18px; margin-top:22px;
         font-size:13px; color:var(--warn-ink); line-height:1.55; }
 
       .hero { margin-top:16px; }
       .hero img { width:100%; height:170px; object-fit:cover;
-                  border-radius:8px 8px 0 0; display:block; }
+                  border-radius:3px 8px 0 0; display:block; }
       .hero-bar { background:var(--ink); color:#fff; padding:20px 26px;
-                  border-radius:0 0 8px 8px; }
-      .hero-bar.solo { border-radius:8px; }
+                  border-radius:0 0 3px 3px; }
+      .hero-bar.solo { border-radius:3px; }
       .hero-bar h1 { font-family:'Source Serif 4',Georgia,serif;
                      font-size:25px; font-weight:600; margin:0;
                      line-height:1.25; }
-      .byline { margin:10px 0 0; font-size:13px; color:#AEBECB; }
-      .byline a { color:#DCE6ED; text-decoration:none;
-                  border-bottom:1px solid rgba(220,230,237,0.35); }
+      .byline { margin:10px 0 0; font-size:13px; color:var(--brass-dim); }
+      .byline a { color:var(--brass); text-decoration:none;
+                  border-bottom:1px solid rgba(232,217,184,0.45); }
       .byline a:hover { color:#fff; border-bottom-color:#fff; }
+      .pages { margin:16px 0 0; font-size:12.5px; padding-top:13px;
+               border-top:1px solid rgba(232,217,184,0.22); }
+      .pages a { color:var(--brass); text-decoration:none; }
+      .pages a:hover { text-decoration:underline; }
+      .pages .here { color:#fff; font-weight:600; }
+      .pages .sep { color:var(--brass-dim); margin:0 9px; }
 
       .card { background:var(--paper); border:1px solid var(--line);
-              border-radius:8px; padding:22px 24px; margin-top:16px; }
+              border-radius:3px; padding:22px 24px; margin-top:16px; }
       .eyebrow { font-size:11px; font-weight:600; letter-spacing:.09em;
                  text-transform:uppercase; color:var(--muted);
                  margin:0 0 18px; padding-bottom:9px;
@@ -273,12 +278,12 @@ ui <- fluidPage(
                  text-transform:uppercase; color:var(--muted);
                  margin:22px 0 10px; }
 
-      label { font-size:13px; font-weight:500; }
+      label { font-size:13px; font-weight:500; color:var(--body); }
       .irs-bar, .irs-bar-edge { background:var(--accent) !important;
                                 border-color:var(--accent) !important; }
       .irs-single { background:var(--ink) !important; }
-      .irs-line { background:#E4EAEE !important; }
-      .form-control, .selectize-input { border-radius:4px !important;
+      .irs-line { background:#E4DED4 !important; }
+      .form-control, .selectize-input { border-radius:2px !important;
                                         border-color:var(--line) !important; }
 
       .status-chip { display:inline-block; padding:5px 13px; border-radius:14px;
@@ -289,7 +294,7 @@ ui <- fluidPage(
              font-weight:600; line-height:1; letter-spacing:-.02em; }
       .verdict { font-size:11.5px; font-weight:600; letter-spacing:.1em;
                  text-transform:uppercase; margin-top:8px; }
-      .track { position:relative; height:8px; background:#E4EAEE;
+      .track { position:relative; height:8px; background:#E4DED4;
                border-radius:4px; margin:18px 0 0; }
       .fill  { height:100%; border-radius:4px;
                transition:width 240ms ease, background 240ms ease; }
@@ -301,11 +306,6 @@ ui <- fluidPage(
       .scale { display:flex; justify-content:space-between; font-size:9.5px;
                color:var(--muted); margin-top:20px; }
 
-      .meta { font-size:12px; color:var(--muted); line-height:1.75; }
-      .meta strong { color:var(--ink); font-weight:600; }
-      .meta a { color:var(--accent); }
-      .disclaimer { margin-top:16px; font-size:11.5px; color:var(--muted);
-                    line-height:1.6; text-align:center; }
 
       .sitefoot { margin-top:26px; padding-top:18px;
                   border-top:1px solid var(--line); text-align:center; }
@@ -315,6 +315,7 @@ ui <- fluidPage(
       .sitefoot a:hover { text-decoration:underline; }
       .sitefoot > div { margin-top:7px; }
       .version { font-size:11px; color:var(--muted); }
+      .sitefoot .sep { color:var(--muted); margin:0 8px; font-size:11.5px; }
 
       /* ---------- phones ---------- */
       @media (max-width: 700px) {
@@ -360,7 +361,15 @@ ui <- fluidPage(
         tags$p(class = "byline", "by ",
           tags$a(href = "https://www.linkedin.com/in/gikats/",
                  target = "_blank", rel = "noopener",
-                 "Ioannis Katsaros MD, MSc, PhD"))
+                 "Ioannis Katsaros MD, MSc, PhD")),
+        tags$nav(class = "pages",
+          tags$span(class = "here", "Calculator"),
+          tags$span(class = "sep", "\u00b7"),
+          tags$a(href = "evidence.html", target = "_blank", rel = "noopener",
+                 "Evidence"),
+          tags$span(class = "sep", "\u00b7"),
+          tags$a(href = "legal.html", target = "_blank", rel = "noopener",
+                 "Legal"))
       )
     ),
 
@@ -427,17 +436,14 @@ ui <- fluidPage(
       plotOutput("curve", height = "330px")
     ),
 
-    div(class = "card", uiOutput("meta")),
-
-    div(class = "disclaimer",
-        "Research tool based on a multivariable logistic regression model. ",
-        "Not a substitute for clinical judgement."),
-
     # ---------------- footer ----------------
     tags$footer(class = "sitefoot",
       tags$div(class = "copyline",
-        "\u00a9 2026 Ioannis Katsaros MD, MSc, PhD. All rights reserved."),
+        "\u00a9 2026 Ioannis Katsaros. All rights reserved."),
       tags$div(
+        tags$a(href = "evidence.html", target = "_blank", rel = "noopener",
+               "Evidence"),
+        tags$span(class = "sep", "\u00b7"),
         tags$a(href = "legal.html", target = "_blank", rel = "noopener",
                "Copyright, terms of use and privacy")
       ),
@@ -501,33 +507,20 @@ server <- function(input, output) {
     par(mar = c(4.2, 5, 1.2, 1.6), family = "sans", las = 1)
     plot(sizes, ps, type = "n", ylim = c(0, 1),
          xlab = "", ylab = "", axes = FALSE)
-    abline(h = seq(0, 1, 0.2), col = "#EDF1F4", lwd = 1)
-    abline(h = CUTOFF, lty = 2, lwd = 1.4, col = "#B4C0C9")
-    lines(sizes, ps, lwd = 3, col = "#2F6F9F")
+    abline(h = seq(0, 1, 0.2), col = "#EDE8E0", lwd = 1)
+    abline(h = CUTOFF, lty = 2, lwd = 1.4, col = "#BDB4A6")
+    lines(sizes, ps, lwd = 3, col = "#20283A")
     points(input$size, p, pch = 21, cex = 2.1, lwd = 2.4,
-           bg = if (p >= CUTOFF) "#A32E2A" else "#0F766E", col = "white")
-    axis(1, at = seq(5, 60, 5), cex.axis = 0.9, col = "#D6DEE4",
-         col.axis = "#71828F", tck = -0.018)
+           bg = if (p >= CUTOFF) "#A1382F" else "#2F6B4F", col = "white")
+    axis(1, at = seq(5, 60, 5), cex.axis = 0.9, col = "#D5CEC3",
+         col.axis = "#7D8597", tck = -0.018)
     axis(2, at = seq(0, 1, 0.2), labels = paste0(seq(0, 100, 20), "%"),
-         cex.axis = 0.9, col = "#D6DEE4", col.axis = "#71828F", tck = -0.018)
-    mtext("Tumour size (mm)", side = 1, line = 2.7, cex = 0.9, col = "#71828F")
+         cex.axis = 0.9, col = "#D5CEC3", col.axis = "#7D8597", tck = -0.018)
+    mtext("Tumour size (mm)", side = 1, line = 2.7, cex = 0.9, col = "#7D8597")
     mtext("Probability of R1", side = 2, line = 3.6, cex = 0.9,
-          col = "#71828F", las = 0)
+          col = "#7D8597", las = 0)
   })
 
-  output$meta <- renderUI({
-    div(class = "meta",
-      tags$div(tags$strong("Model variables: "),
-               "tumour size on CT, CA 19-9, NCCN resectability status ",
-               "(3 levels, reference: resectable), neoadjuvant therapy"),
-      tags$div(tags$strong("Discrimination: "),
-               if (DEMO_MODE) "not applicable (demonstration build)"
-               else paste0("C-index ", AUC_TXT, " \u00b7 ", N_TXT)),
-      tags$div(tags$strong("Cut-off: "), sprintf("%.2f (Youden index)", CUTOFF)),
-      tags$div(tags$strong("Resectability criteria: "),
-               "NCCN Guidelines, Pancreatic Adenocarcinoma")
-    )
-  })
 }
 
 shinyApp(ui, server)
