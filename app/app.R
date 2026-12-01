@@ -222,28 +222,41 @@ ui <- fluidPage(
     tags$meta(name = "apple-mobile-web-app-status-bar-style",
               content = "black-translucent"),
     tags$meta(name = "apple-mobile-web-app-title", content = "PDAC R1"),
-    # R runs inside the browser, so leaving the page ends the session.
-    # If the browser restores this page from its back-forward cache,
-    # the R session is gone and every server-rendered output is blank.
-    # Reload so the app starts again.
     # R runs inside this page, so anything that tears the page down
     # ends the session and every server-rendered output goes blank.
-    # Reload when the page comes back from the browser cache, and
-    # again if Shiny reports that it has lost its connection.
+    # Evidence and the legal page open in this same tab, so coming
+    # back here has to start a fresh session. Two cases are covered:
+    #   1. the browser restores the page from its back-forward cache
+    #      (the back button) - pageshow fires with persisted = true;
+    #   2. the page is live but Shiny has lost its connection.
+    # A timestamp in sessionStorage stops a reload loop if the
+    # session dies immediately for some other reason.
     tags$script(HTML(
-      "window.addEventListener('pageshow', function (e) {",
-      "  if (e.persisted) { window.location.reload(); }",
-      "});",
-      "window.addEventListener('load', function () {",
-      "  if (!window.jQuery) { return; }",
-      "  var live = false;",
-      "  jQuery(document).on('shiny:connected', function () {",
-      "    live = true;",
+      "(function () {",
+      "  var KEY = 'pdacr1-reloaded-at';",
+      "  function reloadOnce() {",
+      "    var now = Date.now(), last = 0;",
+      "    try { last = parseInt(sessionStorage.getItem(KEY), 10) || 0; }",
+      "    catch (err) { last = 0; }",
+      "    if (now - last < 12000) { return; }",
+      "    try { sessionStorage.setItem(KEY, String(now)); }",
+      "    catch (err) {}",
+      "    window.location.reload();",
+      "  }",
+      "  window.addEventListener('pageshow', function (e) {",
+      "    if (e.persisted) { reloadOnce(); }",
       "  });",
-      "  jQuery(document).on('shiny:disconnected', function () {",
-      "    if (live) { window.location.reload(); }",
+      "  window.addEventListener('load', function () {",
+      "    if (!window.jQuery) { return; }",
+      "    var live = false;",
+      "    jQuery(document).on('shiny:connected', function () {",
+      "      live = true;",
+      "    });",
+      "    jQuery(document).on('shiny:disconnected', function () {",
+      "      if (live) { reloadOnce(); }",
+      "    });",
       "  });",
-      "});")),
+      "})();")),
     tags$link(rel = "stylesheet",
       href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap"),
     tags$style(HTML("
@@ -389,9 +402,9 @@ ui <- fluidPage(
         tags$nav(class = "pages",
           tags$span(class = "here", "Calculator"),
           tags$span(class = "sep", "\u00b7"),
-          # same-origin, so no rel="noopener": the new tab keeps its
-          # opener and its back link can simply close itself
-          tags$a(href = "evidence.html", target = "_blank", "Evidence"))
+          # same tab. Coming back reloads the app (see the script in
+          # head above), so the R session is always a live one.
+          tags$a(href = "evidence.html", "Evidence"))
         )
       )
     ),
@@ -464,7 +477,7 @@ ui <- fluidPage(
       tags$div(class = "copyline",
         "\u00a9 2026 Ioannis Katsaros. All rights reserved."),
       tags$div(
-        tags$a(href = "legal.html", target = "_blank",
+        tags$a(href = "legal.html",
                "Copyright, terms of use and privacy")
       ),
       tags$div(class = "version",
