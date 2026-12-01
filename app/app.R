@@ -205,10 +205,10 @@ draw_anatomy <- function(loc, size, smv, sma, ca, cha) {
 # =============================================================
 
 ui <- fluidPage(
-  title = "PDAC R1 Katsaros",
+  title = "PDAC R1 - Katsaros",
 
   tags$head(
-    tags$title("PDAC R1 Katsaros"),
+    tags$title("PDAC R1 - Katsaros"),
     # R runs inside the browser, so leaving the page ends the session.
     # If the browser restores this page from its back-forward cache,
     # the R session is gone and every server-rendered output is blank.
