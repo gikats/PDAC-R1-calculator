@@ -209,6 +209,9 @@ ui <- fluidPage(
 
   tags$head(
     tags$title("PDAC R1 - Katsaros"),
+    tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
+    tags$link(rel = "alternate icon", href = "favicon.ico"),
+    tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
     # R runs inside the browser, so leaving the page ends the session.
     # If the browser restores this page from its back-forward cache,
     # the R session is gone and every server-rendered output is blank.
