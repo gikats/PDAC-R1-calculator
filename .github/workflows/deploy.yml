@@ -16,7 +16,13 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Pinned on purpose, NOT ubuntu-latest. The Posit package manager
+    # serves ready-built R packages only for the Ubuntu releases it
+    # supports. When ubuntu-latest moves to a newer release, every
+    # package is compiled from source instead: the job then installs
+    # cmake and a pile of development headers and takes half an hour
+    # rather than two minutes.
+    runs-on: ubuntu-24.04
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
@@ -26,6 +32,10 @@ jobs:
         with:
           use-public-rspm: true
 
+      # Installed packages are cached between runs. The cache key
+      # includes the runner image, so pinning it above is what makes
+      # the cache usable at all: later builds reuse it and finish in
+      # about a minute.
       - name: Install shinylive
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
