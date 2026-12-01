@@ -8,88 +8,24 @@
 <link rel="alternate icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap">
-<style>
-  :root {
-    --ink:#13202B; --muted:#44525E; --line:#DDE5EA;
-    --paper:#fff; --wash:#F3F6F8; --accent:#2F6F9F;
-  }
-  * { box-sizing:border-box; }
-  body {
-    margin:0; padding:0 16px 64px;
-    font-family:'Inter',-apple-system,sans-serif;
-    color:var(--ink); background:var(--wash);
-  }
-  .wrap { max-width:760px; margin:0 auto; }
-
-  header {
-    background:var(--ink); color:#fff; border-radius:0 0 8px 8px;
-    padding:26px 30px; margin-bottom:22px;
-  }
-  header h1 {
-    font-family:'Source Serif 4',Georgia,serif;
-    font-size:25px; font-weight:600; margin:0; line-height:1.3;
-    color:#fff;
-  }
-  header p { margin:9px 0 0; font-size:13px; color:#C2D0DA; }
-
-  main {
-    background:var(--paper); border:1px solid var(--line);
-    border-radius:8px; padding:28px 32px;
-  }
-  h2 {
-    font-size:11px; font-weight:600; letter-spacing:.09em;
-    text-transform:uppercase; color:#7A8894;
-    margin:34px 0 10px; padding-bottom:7px;
-    border-bottom:1px solid var(--line);
-  }
-  h2:first-child { margin-top:0; }
-  p {
-    font-size:13.5px; line-height:1.78; color:var(--muted);
-    margin:0 0 12px;
-  }
-  .copyline {
-    font-family:'Source Serif 4',Georgia,serif;
-    font-size:16px; font-weight:600; color:var(--ink);
-    line-height:1.5; margin:0 0 16px;
-  }
-  strong { color:var(--ink); font-weight:600; }
-  a { color:var(--accent); }
-
-  .contact {
-    font-family:'Source Serif 4',Georgia,serif;
-    font-size:15px; font-weight:600; color:var(--ink);
-    margin:0 0 12px;
-  }
-  .updated {
-    font-size:12px; color:var(--muted);
-    margin-top:30px; padding-top:16px; border-top:1px solid var(--line);
-  }
-  .back {
-    display:inline-block; margin-top:22px;
-    font-size:12.5px; color:var(--accent); text-decoration:none;
-  }
-  .back:hover { text-decoration:underline; }
-
-  @media (max-width:600px) {
-    header { padding:22px 20px; }
-    header h1 { font-size:20px; }
-    main { padding:22px 20px; }
-  }
-</style>
+  href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
 <div class="wrap">
 
 <header>
   <h1>Copyright, terms of use and privacy</h1>
-  <p>Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma</p>
+  <p class="sub">Preoperative prediction of R1 resection in pancreatic ductal adenocarcinoma</p>
+  <nav class="pages">
+    <a href="./">Calculator</a><span class="sep">&middot;</span><a href="evidence.html">Evidence</a><span class="sep">&middot;</span><span class="here">Legal</span>
+  </nav>
 </header>
 
 <main>
 
 <h2>Copyright</h2>
-<p class="copyline">&copy; 2026 Ioannis Katsaros MD, MSc, PhD.<br>All rights
+<p class="lead">&copy; 2026 Ioannis Katsaros MD, MSc, PhD.<br>All rights
 reserved.</p>
 <p>The text,
 the schematic illustration, the prediction model and the design of this
@@ -186,7 +122,7 @@ jurisdiction of the courts of Athens, Greece.</p>
 
 <h2>Contact</h2>
 <p>For permissions, corrections or questions:</p>
-<p class="contact">gikats.md@gmail.com</p>
+<p class="lead">gikats.md@gmail.com</p>
 
 <h2>How to cite</h2>
 <p>Katsaros I. Preoperative prediction of R1 resection in pancreatic ductal
