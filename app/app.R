@@ -226,9 +226,23 @@ ui <- fluidPage(
     # If the browser restores this page from its back-forward cache,
     # the R session is gone and every server-rendered output is blank.
     # Reload so the app starts again.
+    # R runs inside this page, so anything that tears the page down
+    # ends the session and every server-rendered output goes blank.
+    # Reload when the page comes back from the browser cache, and
+    # again if Shiny reports that it has lost its connection.
     tags$script(HTML(
       "window.addEventListener('pageshow', function (e) {",
       "  if (e.persisted) { window.location.reload(); }",
+      "});",
+      "window.addEventListener('load', function () {",
+      "  if (!window.jQuery) { return; }",
+      "  var live = false;",
+      "  jQuery(document).on('shiny:connected', function () {",
+      "    live = true;",
+      "  });",
+      "  jQuery(document).on('shiny:disconnected', function () {",
+      "    if (live) { window.location.reload(); }",
+      "  });",
       "});")),
     tags$link(rel = "stylesheet",
       href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap"),
@@ -365,11 +379,9 @@ ui <- fluidPage(
         tags$nav(class = "pages",
           tags$span(class = "here", "Calculator"),
           tags$span(class = "sep", "\u00b7"),
-          tags$a(href = "evidence.html", target = "_blank", rel = "noopener",
-                 "Evidence"),
-          tags$span(class = "sep", "\u00b7"),
-          tags$a(href = "legal.html", target = "_blank", rel = "noopener",
-                 "Legal"))
+          # same-origin, so no rel="noopener": the new tab keeps its
+          # opener and its back link can simply close itself
+          tags$a(href = "evidence.html", target = "_blank", "Evidence"))
       )
     ),
 
@@ -441,10 +453,7 @@ ui <- fluidPage(
       tags$div(class = "copyline",
         "\u00a9 2026 Ioannis Katsaros. All rights reserved."),
       tags$div(
-        tags$a(href = "evidence.html", target = "_blank", rel = "noopener",
-               "Evidence"),
-        tags$span(class = "sep", "\u00b7"),
-        tags$a(href = "legal.html", target = "_blank", rel = "noopener",
+        tags$a(href = "legal.html", target = "_blank",
                "Copyright, terms of use and privacy")
       ),
       tags$div(class = "version",
