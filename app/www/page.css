@@ -11,7 +11,7 @@ body {
   font-family:'Source Sans 3', -apple-system, sans-serif;
   color:var(--ink); background:var(--wash);
 }
-.wrap { max-width:1120px; margin:0 auto; }
+.wrap { max-width:880px; margin:0 auto; }
 
 header {
   background:var(--ink); color:#fff; border-radius:3px;
@@ -39,9 +39,8 @@ main {
   background:var(--paper); border:1px solid var(--line);
   border-radius:3px; padding:24px 26px; margin-top:16px;
 }
-/* a readable measure for running text; headings and tables
-   use the full width of the card */
-main p { max-width:80ch; }
+/* The card is narrower than the calculator on purpose: a page of
+   running text needs a shorter line than a two-column app does. */
 h2 {
   font-size:11px; font-weight:600; letter-spacing:.09em;
   text-transform:uppercase; color:var(--muted);
