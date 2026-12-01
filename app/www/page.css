@@ -11,11 +11,11 @@ body {
   font-family:'Source Sans 3', -apple-system, sans-serif;
   color:var(--ink); background:var(--wash);
 }
-.wrap { max-width:780px; margin:0 auto; }
+.wrap { max-width:1120px; margin:0 auto; }
 
 header {
-  background:var(--ink); color:#fff; border-radius:0 0 3px 3px;
-  padding:24px 28px; margin-bottom:20px;
+  background:var(--ink); color:#fff; border-radius:3px;
+  padding:20px 26px; margin:16px 0 0;
 }
 header h1 {
   font-family:'Source Serif 4', Georgia, serif;
@@ -34,8 +34,11 @@ nav.pages .sep { color:var(--brass-dim); margin:0 9px; }
 
 main {
   background:var(--paper); border:1px solid var(--line);
-  border-radius:3px; padding:28px 32px;
+  border-radius:3px; padding:24px 26px; margin-top:16px;
 }
+/* a readable measure for running text; headings and tables
+   use the full width of the card */
+main p { max-width:80ch; }
 h2 {
   font-size:11px; font-weight:600; letter-spacing:.09em;
   text-transform:uppercase; color:var(--muted);
@@ -71,8 +74,9 @@ table.spec td { color:var(--body); }
         color:var(--accent); text-decoration:none; }
 .back:hover { text-decoration:underline; }
 
-@media (max-width:600px) {
-  header { padding:20px 18px; }
+@media (max-width:700px) {
+  body { padding:0 12px 32px; }
+  header { padding:16px 18px; }
   header h1 { font-size:20px; }
   main { padding:22px 18px; }
   table.spec th, table.spec td { display:block; width:100%; border:none;
