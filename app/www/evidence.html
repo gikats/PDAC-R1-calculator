@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence - PDAC R1</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Evidence</h1>
+  <p class="sub">Preoperative prediction of R1 resection in pancreatic ductal adenocarcinoma</p>
+  <nav class="pages">
+    <a href="./">Calculator</a><span class="sep">&middot;</span><span class="here">Evidence</span><span class="sep">&middot;</span><a href="legal.html">Legal</a>
+  </nav>
+</header>
+
+<main>
+
+<h2>Publication</h2>
+<p class="lead"><span class="fill">[Authors]. [Title]. [Journal]. [Year];[vol]:[pages].</span></p>
+<p>DOI: <span class="fill">[10.xxxx/xxxxx]</span></p>
+<p>Please cite the article when the calculator informs reported work. The
+article is the authoritative description of the model; this page is a summary.</p>
+
+<h2>Study design</h2>
+<table class="spec">
+  <tr><th>Design</th><td>Retrospective single-centre cohort</td></tr>
+  <tr><th>Period</th><td>2021&ndash;2025</td></tr>
+  <tr><th>Population</th><td>Patients who underwent pancreatectomy for
+      histologically confirmed pancreatic ductal adenocarcinoma</td></tr>
+  <tr><th>Sample size</th><td><span class="fill">[n = ]</span></td></tr>
+  <tr><th>Outcome</th><td>R1 resection, defined as tumour within 1&nbsp;mm of
+      any resection margin</td></tr>
+  <tr><th>Events</th><td><span class="fill">[n R1 ( %)]</span></td></tr>
+  <tr><th>Ethics</th><td>Approved by the institutional review board;
+      waiver of informed consent for retrospective analysis</td></tr>
+</table>
+
+<h2>Predictors</h2>
+<p>Only variables available <strong>before</strong> surgery were eligible.
+Immunohistochemical markers were excluded by design, because they are
+postoperative and belong to a separate clinicopathological model.</p>
+<table class="spec">
+  <tr><th>Tumour size</th><td>Maximum diameter on preoperative CT, in mm</td></tr>
+  <tr><th>CA 19-9</th><td>Most recent preoperative value, in U/mL</td></tr>
+  <tr><th>Resectability</th><td>NCCN category, derived from vessel-by-vessel
+      findings on CT. Three levels, reference: resectable</td></tr>
+  <tr><th>Neoadjuvant therapy</th><td>Any preoperative chemotherapy or
+      chemoradiotherapy</td></tr>
+</table>
+<p>Variable selection: <span class="fill">[describe the procedure]</span></p>
+
+<h2>Model</h2>
+<table class="spec">
+  <tr><th>Type</th><td>Multivariable binary logistic regression</td></tr>
+  <tr><th>Degrees of freedom</th><td><span class="fill">[ ]</span>, giving
+      <span class="fill">[ ]</span> events per variable</td></tr>
+  <tr><th>Missing data</th><td><span class="fill">[complete case / imputation]</span></td></tr>
+  <tr><th>Software</th><td><span class="fill">[SPSS v., R v.]</span></td></tr>
+</table>
+
+<h2>Performance</h2>
+<table class="spec">
+  <tr><th>Discrimination</th><td>C-index <span class="fill">[0.xx (95% CI 0.xx&ndash;0.xx)]</span></td></tr>
+  <tr><th>Optimism-corrected</th><td><span class="fill">[0.xx]</span>, by
+      bootstrap resampling with <span class="fill">[2000]</span> replicates</td></tr>
+  <tr><th>Calibration</th><td><span class="fill">[describe the calibration
+      plot; slope and intercept]</span></td></tr>
+  <tr><th>Cut-off</th><td><span class="fill">[0.xx]</span> by the Youden index:
+      sensitivity <span class="fill">[ %]</span>, specificity
+      <span class="fill">[ %]</span></td></tr>
+</table>
+<p>The cut-off is offered for convenience. A probability close to it should be
+read as uncertain rather than as a category.</p>
+
+<h2>Validation</h2>
+<p><strong>Internal validation only.</strong> The model was validated by
+bootstrap resampling within the development cohort. It has
+<strong>not</strong> been externally validated in an independent population.</p>
+<p>Predictions may not transfer to other centres, other imaging protocols or
+other margin-reporting practices. The 1&nbsp;mm definition of R1 is not applied
+uniformly between institutions, and this alone can shift the event rate
+substantially.</p>
+
+<h2>Intended use</h2>
+<p>The calculator is a research tool for qualified healthcare professionals and
+researchers. It supports discussion; it does not decide. It is not a medical
+device and has not been approved by any regulatory body for clinical use.</p>
+
+<h2>Reporting</h2>
+<p>The study is reported in accordance with STROBE for observational studies
+and TRIPOD for prediction model development and validation.</p>
+
+<h2>Source code</h2>
+<p>The code that implements the model, together with the validation scripts, is
+available at <a href="https://github.com/gikats/PDAC-R1-calculator"
+target="_blank" rel="noopener">github.com/gikats/PDAC-R1-calculator</a>.</p>
+<p>No patient data are included in the repository. De-identified data may be
+available from the author on reasonable request, subject to approval by the
+institutional ethics committee.</p>
+
+<p class="updated">Model v1.0 &middot; page last updated 1 December 2026</p>
+
+</main>
+
+<a class="back" href="./">&larr; Back to the calculator</a>
+
+</div>
+</body>
+</html>
