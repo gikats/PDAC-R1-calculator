@@ -35,6 +35,12 @@ N_TXT   <- "n = 100"
 
 HEADER_IMAGE  <- NULL    # e.g. "header.jpg", placed in app/www/
 
+# Shown in the footer so anyone can tell which version they are
+# looking at. Bump BOTH whenever the model or the logic changes:
+# an installed copy can stay one launch behind.
+APP_VERSION <- "v1.0"
+APP_UPDATED <- "1 December 2026"
+
 # =============================================================
 #  NCCN resectability logic
 #  Venous and arterial criteria are deliberately asymmetric:
@@ -212,6 +218,12 @@ ui <- fluidPage(
     tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
     tags$link(rel = "alternate icon", href = "favicon.ico"),
     tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
+    tags$link(rel = "manifest", href = "manifest.webmanifest"),
+    tags$meta(name = "theme-color", content = "#16232E"),
+    tags$meta(name = "apple-mobile-web-app-capable", content = "yes"),
+    tags$meta(name = "apple-mobile-web-app-status-bar-style",
+              content = "black-translucent"),
+    tags$meta(name = "apple-mobile-web-app-title", content = "PDAC R1"),
     # R runs inside the browser, so leaving the page ends the session.
     # If the browser restores this page from its back-forward cache,
     # the R session is gone and every server-rendered output is blank.
@@ -301,7 +313,34 @@ ui <- fluidPage(
       .sitefoot a { font-size:11.5px; color:var(--accent);
                     text-decoration:none; }
       .sitefoot a:hover { text-decoration:underline; }
-      .sitefoot > div:last-child { margin-top:7px; }
+      .sitefoot > div { margin-top:7px; }
+      .version { font-size:11px; color:var(--muted); }
+
+      /* ---------- phones ---------- */
+      @media (max-width: 700px) {
+        .wrap { padding:0 12px 32px; }
+        .hero-bar { padding:16px 18px; }
+        .hero-bar h1 { font-size:19px; }
+        .byline { font-size:12px; margin-top:8px; }
+        .card { padding:16px 16px; margin-top:12px; }
+        .eyebrow { margin-bottom:14px; }
+
+        /* the result card rides along at the top of the screen */
+        .result-card { position:sticky; top:0; z-index:20;
+                       box-shadow:0 2px 10px rgba(22,35,46,0.08); }
+        .pct { font-size:44px; }
+
+        /* easier to hit with a thumb */
+        .form-control, .selectize-input {
+          min-height:44px; font-size:15px; }
+        .irs { height:52px; }
+        .irs-handle { width:26px !important; height:26px !important;
+                      top:22px !important; }
+        .checkbox label { padding:6px 0; }
+
+        .track { height:10px; }
+        .shiny-plot-output { height:220px !important; }
+      }
     "))
   ),
 
@@ -367,7 +406,7 @@ ui <- fluidPage(
 
       # ---------------- results ----------------
       column(6,
-        div(class = "card",
+        div(class = "card result-card",
           p(class = "eyebrow", "Probability of R1"),
           uiOutput("readout")
         ),
@@ -401,7 +440,9 @@ ui <- fluidPage(
       tags$div(
         tags$a(href = "legal.html", target = "_blank", rel = "noopener",
                "Copyright, terms of use and privacy")
-      )
+      ),
+      tags$div(class = "version",
+               "Model ", APP_VERSION, " \u00b7 updated ", APP_UPDATED)
     )
   )
 )
