@@ -65,6 +65,19 @@ if found:
 
 html = html[:at] + HEAD_BLOCK + html[at:]
 
+# 5. our loading screen, directly after <body>, on top of shinylive's own
+mark = re.search(r'\bd="([^"]+)"',
+                 Path("app/www/mark.svg").read_text(encoding="utf-8"))
+if not mark:
+    sys.exit("fix_head.py: no outline found in app/www/mark.svg")
+loading = Path("loading.html").read_text(encoding="utf-8")
+loading = loading.replace("MARK_PATH", mark.group(1))
+
+body = re.search(r"<body\b[^>]*>", html, flags=re.IGNORECASE)
+if not body:
+    sys.exit("fix_head.py: no <body> in the page")
+html = html[:body.end()] + "\n" + loading + html[body.end():]
+
 PAGE.write_text(html, encoding="utf-8")
 
 # ---- report, so the Actions log shows what happened ----
