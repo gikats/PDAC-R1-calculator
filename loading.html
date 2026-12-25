@@ -1,0 +1,102 @@
+<!-- Loading screen, shown while R starts inside the browser.
+     fix_head.py puts this directly after <body> in the published page and
+     fills in the outline in app/www/mark.svg.
+     To change the wording, edit the text in this file. -->
+<link rel="stylesheet" media="print" onload="this.media='all'"
+  href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap">
+<div id="boot" role="status" aria-label="Loading the calculator">
+  <style>
+    #boot { position:fixed; inset:0; z-index:9999; display:flex;
+            align-items:center; justify-content:center; padding:24px;
+            box-sizing:border-box; background:#20283A; color:#fff;
+            text-align:center; overflow:auto;
+            font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+            transition:opacity 450ms ease; }
+    #boot.done { opacity:0; pointer-events:none; }
+    #boot .in { width:100%; max-width:560px; margin:auto; }
+    #boot svg { display:block; width:min(300px,68vw); height:auto;
+                margin:0 auto 38px; }
+    #boot .base { fill:#E8D9B8; opacity:.2; }
+    #boot .full { fill:#E8D9B8; }
+    #boot #boot-clip rect { transform-origin:0 0; transform:scaleX(0);
+                            transition:transform 900ms ease-out; }
+    #boot .t { font-family:'Source Serif 4',Georgia,serif; font-size:25px;
+               font-weight:600; line-height:1.3; margin:0; color:#fff;
+               text-wrap:balance; }
+    #boot .by { font-size:13px; color:#A8B0C2; margin:12px 0 0; }
+    #boot .step { font-size:14px; font-weight:500; color:#E8D9B8;
+                  margin:38px 0 0; }
+    #boot .note { font-size:12.5px; line-height:1.6; color:#A8B0C2;
+                  margin:8px 0 0; min-height:40px; text-wrap:balance; }
+    @media (max-width:700px) {
+      #boot .t { font-size:20px; }
+      #boot svg { margin-bottom:30px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      #boot, #boot #boot-clip rect { transition:none; }
+    }
+  </style>
+  <div class="in">
+    <svg viewBox="0 0 584 280" aria-hidden="true">
+      <clipPath id="boot-clip"><rect width="584" height="280"/></clipPath>
+      <path class="base" d="MARK_PATH"/>
+      <path class="full" clip-path="url(#boot-clip)" d="MARK_PATH"/>
+    </svg>
+    <p class="t">Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma</p>
+    <p class="by">Ioannis Katsaros MD, MSc, PhD</p>
+    <p class="step" id="boot-step">Loading the calculator</p>
+    <p class="note" id="boot-note">The first visit takes longer. The calculator runs in your browser and nothing you enter is sent anywhere.</p>
+    <noscript><p class="note">This calculator needs JavaScript. Please turn it on and reload the page.</p></noscript>
+  </div>
+  <script>
+  (function () {
+    var boot = document.getElementById('boot'),
+        bar  = boot.querySelector('#boot-clip rect'),
+        step = document.getElementById('boot-step'),
+        note = document.getElementById('boot-note'),
+        began = Date.now(), at = 0, cap = 0.45, closed = false;
+
+    function close() {
+      if (closed) { return; }
+      closed = true;
+      clearInterval(timer);
+      bar.style.transform = 'scaleX(1)';
+      setTimeout(function () { boot.className = 'done'; }, 250);
+      setTimeout(function () { boot.remove(); }, 800);
+    }
+
+    // The calculator is ready when its first result is on the page.
+    function ready() {
+      try {
+        var f = document.querySelector('iframe.app-frame');
+        var out = f && f.contentDocument.getElementById('readout');
+        return !!(out && out.children.length);
+      } catch (err) { return false; }
+    }
+
+    var timer = setInterval(function () {
+      var secs = (Date.now() - began) / 1000;
+      // On an error, or if this takes far too long, step aside so that
+      // the message underneath can be read.
+      if (ready() || document.querySelector('.error-alert') || secs > 180) {
+        close();
+        return;
+      }
+      // shinylive writes its current stage under this screen.
+      var s = document.querySelector('.loading-stage');
+      var text = s ? s.textContent : '';
+      if (/^Starting/.test(text)) {
+        cap = 0.6;  step.textContent = 'Starting the calculator';
+      } else if (/packages|app/.test(text)) {
+        cap = 0.95; step.textContent = 'Preparing the model';
+      }
+      if (secs > 40) {
+        note.textContent = 'This is taking longer than usual. ' +
+          'A slow connection is the most likely reason.';
+      }
+      at += (cap - at) * 0.05;
+      bar.style.transform = 'scaleX(' + at.toFixed(3) + ')';
+    }, 250);
+  })();
+  </script>
+</div>
