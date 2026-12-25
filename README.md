@@ -223,7 +223,7 @@ model or code.
 
 ### Contact
 
-For permissions, corrections or questions: gikats.md@gmail.com
+For permissions, corrections or questions: pancreas.r1@gmail.com
 
 ### Changes
 
