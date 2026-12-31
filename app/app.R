@@ -221,10 +221,10 @@ draw_anatomy <- function(loc, size, smv, sma, ca, cha) {
 # =============================================================
 
 ui <- fluidPage(
-  title = "PDAC R1 - Katsaros",
+  title = "PDAC R1",
 
   tags$head(
-    tags$title("PDAC R1 - Katsaros"),
+    tags$title("PDAC R1"),
     tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
     tags$link(rel = "alternate icon", href = "favicon.ico"),
     tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
