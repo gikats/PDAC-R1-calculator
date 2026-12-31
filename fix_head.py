@@ -17,10 +17,10 @@ from pathlib import Path
 
 PAGE = Path("_site/index.html")
 
-TITLE = "PDAC R1 - Katsaros"
+TITLE = "PDAC R1"
 
 HEAD_BLOCK = """
-<title>PDAC R1 - Katsaros</title>
+<title>PDAC R1</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
