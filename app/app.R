@@ -296,10 +296,6 @@ ui <- fluidPage(
       .hero-bar h1 { font-family:'Source Serif 4',Georgia,serif;
                      font-size:25px; font-weight:600; margin:0;
                      line-height:1.25; }
-      .byline { margin:10px 0 0; font-size:13px; color:var(--brass-dim); }
-      .byline a { color:var(--brass); text-decoration:none;
-                  border-bottom:1px solid rgba(232,217,184,0.45); }
-      .byline a:hover { color:#fff; border-bottom-color:#fff; }
       .pages { margin:16px 0 0; font-size:12.5px; padding-top:13px;
                border-top:1px solid rgba(232,217,184,0.22); }
       .pages a { color:var(--brass); text-decoration:none; }
@@ -361,7 +357,6 @@ ui <- fluidPage(
         .wrap { padding:0 12px 32px; }
         .hero-bar { padding:16px 18px; }
         .hero-bar h1 { font-size:19px; }
-        .byline { font-size:12px; margin-top:8px; }
         .card { padding:16px 16px; margin-top:12px; }
         .eyebrow { margin-bottom:14px; }
 
@@ -394,10 +389,6 @@ ui <- fluidPage(
       if (!is.null(HEADER_IMAGE)) tags$img(src = HEADER_IMAGE, alt = ""),
       div(class = if (is.null(HEADER_IMAGE)) "hero-bar solo" else "hero-bar",
         h1("Preoperative prediction of R1 resection in Pancreatic Ductal Adenocarcinoma."),
-        tags$p(class = "byline", "by ",
-          tags$a(href = "https://www.linkedin.com/in/gikats/",
-                 target = "_blank", rel = "noopener",
-                 "Ioannis Katsaros MD, MSc, PhD")),
         tags$nav(class = "pages",
           tags$span(class = "here", "Calculator"),
           tags$span(class = "sep", "\u00b7"),
