@@ -464,7 +464,7 @@ ui <- fluidPage(
     # ---------------- footer ----------------
     tags$footer(class = "sitefoot",
       tags$div(class = "copyline",
-        "\u00a9 2026 Ioannis Katsaros. All rights reserved."),
+        "\u00a9 2027 Ioannis Katsaros. All rights reserved."),
       tags$div(
         tags$a(href = "legal.html",
                "Copyright, terms of use and privacy")
