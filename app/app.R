@@ -37,7 +37,7 @@ HEADER_IMAGE  <- NULL    # e.g. "header.jpg", placed in app/www/
 # looking at. Bump BOTH whenever the model or the logic changes:
 # an installed copy can stay one launch behind.
 APP_VERSION <- "v1.0"
-APP_UPDATED <- "1 December 2026"
+APP_UPDATED <- "1 January 2027"
 
 # =============================================================
 #  NCCN resectability logic
@@ -368,7 +368,7 @@ ui <- fluidPage(
         .irs { height:52px; }
         .irs-handle { width:26px !important; height:26px !important;
                       top:22px !important; }
-        .checkbox label { padding:6px 0; }
+        .checkbox label { padding:6px 0 6px 20px; }
 
         .track { height:10px; }
         .shiny-plot-output { height:220px !important; }
